@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "COMETA (lk.cometa.ru)",
+        "description": "Sign in to your lk.cometa.ru account and specify the meter: serial number, the page URL from the browser, or the id. Leave empty only if the account has a single meter. For many meters, add the integration once per meter.",
+        "data": {
+          "username": "Login (e-mail)",
+          "password": "Password",
+          "device_id": "Meter: serial number, URL or id"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authentication",
+        "description": "Enter the new password for {username}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid login or password",
+      "cannot_connect": "Cannot connect to lk.cometa.ru",
+      "no_devices": "No electricity meter among the discovered devices. Enter the meter id manually",
+      "bad_device_id": "Could not recognise the value. Enter a serial number, a meter page URL or an id (24 characters 0-9, a-f)",
+      "device_unavailable": "The cabinet does not serve electricity-meter data for this id. Check the id in the meter page URL",
+      "multiple_devices": "The account has several devices. Enter the serial number, URL or id of the meter",
+      "serial_not_found": "No meter with this serial number was found in the account. Enter the page URL or id"
+    },
+    "abort": {
+      "already_configured": "This account is already configured",
+      "reauth_successful": "Password updated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Current transformer ratio",
+        "description": "Only for meters connected through current transformers (e.g. the common meter of a substation). The cabinet publishes readings as shown on the meter (without the ratio) but consumption with it. Leave 1 for an ordinary meter.",
+        "data": {
+          "ct_ratio": "Transformer ratio, e.g. 60 for 300/5",
+          "ct_primary": "Readings including the ratio (real kWh)"
+        },
+        "data_description": {
+          "ct_primary": "On: readings and estimate are multiplied by the ratio (real kWh), and the display readings (for submitting to the supplier) get separate sensors \"Показания на табло (без коэффициента)\". Off: readings and estimate as on the meter. Consumption sensors are unchanged: the cabinet already includes the ratio."
+        }
+      }
+    }
+  }
+}
