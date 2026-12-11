@@ -85,11 +85,24 @@ class CometaCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
 
         async def run(name: str, coro, parse) -> None:
             nonlocal failed
+            html: str | None = None
             try:
-                data[name] = parse(await coro)
+                html = await coro
+                data[name] = parse(html)
             except CometaAuthError:
                 raise
-            except (CometaConnectionError, ParseError) as err:
+            except ParseError as err:
+                # The page markup has probably changed: dump a fragment so the
+                # new selectors can be written straight from the log.
+                failed += 1
+                _LOGGER.warning(
+                    "%s: cannot update %s: %s. Page fragment: %s",
+                    device_id,
+                    name,
+                    err,
+                    (html or "")[:2000],
+                )
+            except CometaConnectionError as err:
                 failed += 1
                 _LOGGER.warning("%s: cannot update %s: %s", device_id, name, err)
 

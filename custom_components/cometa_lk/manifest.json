@@ -10,5 +10,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/migor7/ha-cometa-lk/issues",
   "requirements": [],
-  "version": "0.3.1"
+  "version": "0.4.0"
 }

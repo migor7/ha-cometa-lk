@@ -5,16 +5,17 @@
         "title": "COMETA (lk.cometa.ru)",
         "description": "Sign in to your lk.cometa.ru account and specify the meter: serial number, the page URL from the browser, or the id. Leave empty only if the account has a single meter. For many meters, add the integration once per meter.",
         "data": {
-          "username": "Login (e-mail)",
+          "username": "Login (e-mail or phone, no +)",
           "password": "Password",
           "device_id": "Meter: serial number, URL or id"
         }
       },
       "reauth_confirm": {
         "title": "Re-authentication",
-        "description": "Enter the new password for {username}.",
+        "description": "The login or password has changed. Enter the new login and password for {username}.",
         "data": {
-          "password": "Password"
+          "password": "Password",
+          "username": "Login (e-mail or phone, no +)"
         }
       }
     },
@@ -29,7 +30,7 @@
     },
     "abort": {
       "already_configured": "This account is already configured",
-      "reauth_successful": "Password updated"
+      "reauth_successful": "Login and password updated"
     }
   },
   "options": {

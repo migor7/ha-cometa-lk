@@ -134,18 +134,41 @@ class CometaConfigFlow(ConfigFlow, domain=DOMAIN):
         entry = self._get_reauth_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
+            username = user_input[CONF_USERNAME].strip()
             _, _, errors = await self._async_check(
-                entry.data[CONF_USERNAME],
+                username,
                 user_input[CONF_PASSWORD],
                 list(entry.data[CONF_DEVICE_IDS]),
             )
             if not errors:
-                return self.async_update_reload_and_abort(
-                    entry, data_updates={CONF_PASSWORD: user_input[CONF_PASSWORD]}
+                # The unique id is built from the login, so it must be updated
+                # together with the credentials.
+                new_unique_id = f"{username.lower()}:{','.join(sorted(entry.data[CONF_DEVICE_IDS]))}"
+                if new_unique_id != entry.unique_id and any(
+                    other.unique_id == new_unique_id
+                    and other.entry_id != entry.entry_id
+                    for other in self.hass.config_entries.async_entries(DOMAIN)
+                ):
+                    return self.async_abort(reason="already_configured")
+                self.hass.config_entries.async_update_entry(
+                    entry,
+                    data={
+                        **entry.data,
+                        CONF_USERNAME: username,
+                        CONF_PASSWORD: user_input[CONF_PASSWORD],
+                    },
+                    unique_id=new_unique_id,
                 )
+                await self.hass.config_entries.async_reload(entry.entry_id)
+                return self.async_abort(reason="reauth_successful")
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_USERNAME, default=entry.data[CONF_USERNAME]): str,
+                    vol.Required(CONF_PASSWORD): str,
+                }
+            ),
             description_placeholders={"username": entry.data[CONF_USERNAME]},
             errors=errors,
         )
